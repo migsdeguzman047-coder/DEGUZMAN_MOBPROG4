@@ -1,3 +1,3 @@
-# innovit_mobprog
+# deguzman
 
 A new Flutter project.

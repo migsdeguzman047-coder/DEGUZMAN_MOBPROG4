@@ -1,4 +1,4 @@
-name: innovit_mobprog
+name: deguzman
 description: "A new Flutter project."
 publish_to: 'none'
 version: 0.1.0+1
@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_screenutil: ^5.9.3
+  material_ui: ^1.11.1
 
 dev_dependencies:
   flutter_test:

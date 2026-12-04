@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../constants.dart';
 import 'action_button.dart';
 import 'custom_text.dart';
@@ -31,7 +32,7 @@ class NewsfeedCard extends StatelessWidget {
     final w = ScreenUtil().setWidth(10);
     final userNameSize = ScreenUtil().setSp(15);
     final iconSize = ScreenUtil().setSp(15);
-    final resolvedImagePath = imageAssetPath ?? 'assets/images/withzuma.jpg'; //
+    final resolvedImagePath = 'assets/images/vic.jpeg'; //
 
     return Card(
       margin: EdgeInsets.all(sp),
@@ -46,8 +47,9 @@ class NewsfeedCard extends StatelessWidget {
                 CircleAvatar(
                   radius: ScreenUtil().radius(20),
                   backgroundColor: fbLightPrimary,
-                  backgroundImage:
-                      avatarAssetPath != null ? AssetImage(avatarAssetPath!) : null,
+                  backgroundImage: avatarAssetPath != null
+                      ? AssetImage(avatarAssetPath!)
+                      : null,
                   child: avatarAssetPath == null
                       ? Text(
                           userName.isNotEmpty ? userName[0] : '?',
@@ -102,7 +104,9 @@ class NewsfeedCard extends StatelessWidget {
             // Number of likes only (reactions disregarded)
             if (numOfLikes != null)
               Padding(
-                padding: EdgeInsets.symmetric(vertical: ScreenUtil().setHeight(5)),
+                padding: EdgeInsets.symmetric(
+                  vertical: ScreenUtil().setHeight(5),
+                ),
                 child: CustomText(
                   text: '$numOfLikes likes',
                   fontSize: ScreenUtil().setSp(12),
@@ -114,7 +118,11 @@ class NewsfeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: const [
-                ActionButton(icon: Icons.thumb_up, label: 'Like', color: fbPrimary),
+                ActionButton(
+                  icon: Icons.thumb_up,
+                  label: 'Like',
+                  color: fbPrimary,
+                ),
                 ActionButton(icon: Icons.comment, label: 'Comment'),
                 ActionButton(icon: Icons.redo, label: 'Share'),
               ],
@@ -126,7 +134,11 @@ class NewsfeedCard extends StatelessWidget {
                 CircleAvatar(
                   radius: ScreenUtil().radius(14),
                   backgroundColor: fbLightPrimary,
-                  child: const Icon(Icons.person, size: 16, color: Colors.white),
+                  child: const Icon(
+                    Icons.person,
+                    size: 16,
+                    color: Colors.white,
+                  ),
                 ),
                 SizedBox(width: w),
                 Expanded(
@@ -136,7 +148,9 @@ class NewsfeedCard extends StatelessWidget {
                     height: ScreenUtil().setHeight(25),
                     decoration: BoxDecoration(
                       color: Colors.grey[200],
-                      borderRadius: BorderRadius.circular(ScreenUtil().setSp(10)),
+                      borderRadius: BorderRadius.circular(
+                        ScreenUtil().setSp(10),
+                      ),
                     ),
                     child: CustomText(
                       text: 'Write a comment...',

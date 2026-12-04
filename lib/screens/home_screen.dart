@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:innovit_mobprog/constants.dart';
-import 'package:innovit_mobprog/screens/newsfeed_screen.dart';
-import 'package:innovit_mobprog/widgets/custom_text.dart';
+import 'package:deguzman/constants.dart';
+import 'package:deguzman/screens/newsfeed_screen.dart';
+import 'package:deguzman/screens/notification_screen.dart';
+import 'package:deguzman/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -28,48 +29,39 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: fbTextColorWhite,
         elevation: 2,
         title: CustomText(
-          text: 'Facebook',
+          text: 'PESBUK',
           fontSize: ScreenUtil().setSp(25),
           color: fbPrimary,
           fontFamily: 'Klavika',
           fontWeight: FontWeight(700),
-        ), // CustomText
-      ), // AppBar
+        ),
+      ),
 
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[
-          NewsfeedScreen(),
-          Center(child: Text('Notifications')),
-        ],
+        children: const <Widget>[NewsfeedScreen(), NotificationScreen()],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
           });
         },
-      ), // PageView
+      ),
 
       bottomNavigationBar: BottomNavigationBar(
         showUnselectedLabels: false,
         showSelectedLabels: false,
         onTap: _onTappedBar,
-
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
-
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
-          ), // BottomNavigationBarItem
+          ),
         ],
-
         selectedItemColor: fbPrimary,
         currentIndex: _selectedIndex,
-      ), // BottomNavigationBar
-    ); // Scaffold
+      ),
+    );
   }
 
   void _onTappedBar(int value) {

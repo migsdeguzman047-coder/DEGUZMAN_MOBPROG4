@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PostImage extends StatelessWidget {
   const PostImage({super.key, required this.assetPath});
