@@ -21,8 +21,6 @@ class NewsfeedScreen extends StatelessWidget {
           date: 'February 31, 2023',
           numOfLikes: 100000000000000,
           hasImage: true,
-          imageAssetPath:
-              'assets/images/vic.jpeg', // Provide the image asset path here
         ),
         NewsfeedCard(
           userName: 'Wally Bayola',

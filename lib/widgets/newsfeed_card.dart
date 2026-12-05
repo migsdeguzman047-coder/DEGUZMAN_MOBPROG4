@@ -32,7 +32,7 @@ class NewsfeedCard extends StatelessWidget {
     final w = ScreenUtil().setWidth(10);
     final userNameSize = ScreenUtil().setSp(15);
     final iconSize = ScreenUtil().setSp(15);
-    final resolvedImagePath = 'assets/images/vic.jpeg'; //
+    final resolvedImagePath = imageAssetPath ?? 'assets/images/vic.jpeg'; //
 
     return Card(
       margin: EdgeInsets.all(sp),
