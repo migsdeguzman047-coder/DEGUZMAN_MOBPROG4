@@ -1,7 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import 'custom_text.dart';
 
 class CustomInfo extends StatelessWidget {
   const CustomInfo({
@@ -9,65 +6,76 @@ class CustomInfo extends StatelessWidget {
     required this.name,
     required this.post,
     required this.description,
-    this.avatarImage,
+    this.avatarImage = '',
   });
 
   final String name;
   final String post;
   final String description;
-  final String? avatarImage;
+  final String avatarImage;
 
-  String _initials(String text) {
-    final trimmed = text.trim();
-    if (trimmed.isEmpty) return '?';
-    return trimmed[0].toUpperCase();
+  Widget _avatar() {
+    const double size = 45;
+    final String path = avatarImage.trim();
+
+    Widget fallback() => Container(
+      width: size,
+      height: size,
+      color: Colors.grey[300],
+      child: Icon(Icons.person, color: Colors.grey[600]),
+    );
+
+    Widget image;
+    if (path.isEmpty) {
+      image = fallback();
+    } else if (path.startsWith('http')) {
+      image = Image.network(
+        path,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => fallback(),
+      );
+    } else {
+      image = Image.asset(
+        path,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => fallback(),
+      );
+    }
+    return ClipOval(child: image);
   }
 
   @override
   Widget build(BuildContext context) {
-    final radius = ScreenUtil().radius(18);
-    final hasImage = avatarImage != null && avatarImage!.trim().isNotEmpty;
-
-    return Container(
-      padding: EdgeInsets.all(ScreenUtil().setSp(15)),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CircleAvatar(
-            radius: radius,
-            backgroundImage: hasImage ? AssetImage(avatarImage!) : null,
-            child: !hasImage
-                ? Text(
-                    _initials(name),
-                    style: TextStyle(fontSize: ScreenUtil().setSp(14)),
-                  )
-                : null,
-          ),
-          SizedBox(width: ScreenUtil().setWidth(10)),
+          _avatar(),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CustomText(
-                  text: name,
-                  fontSize: ScreenUtil().setSp(16),
-                  color: Colors.black,
-                  fontWeight: FontWeight.w800,
+                Text(
+                  name,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
                 ),
-                CustomText(
-                  text: post,
-                  fontSize: ScreenUtil().setSp(13),
-                  color: Colors.black,
-                ),
-                CustomText(
-                  text: description,
-                  fontSize: ScreenUtil().setSp(12),
-                  color: Colors.black,
-                  fontStyle: FontStyle.italic,
+                Text(post, style: const TextStyle(fontSize: 13)),
+                Text(
+                  description,
+                  style: const TextStyle(fontSize: 12, color: Colors.grey),
                 ),
               ],
             ),
           ),
-          const Icon(Icons.more_horiz),
         ],
       ),
     );

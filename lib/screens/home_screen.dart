@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:deguzman/constants.dart';
 import 'package:deguzman/screens/newsfeed_screen.dart';
 import 'package:deguzman/screens/notification_screen.dart';
+import 'package:deguzman/screens/profile_screen.dart';
 import 'package:deguzman/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -16,6 +17,9 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
+  // Pangalan mo, lalabas sa app bar kapag nasa Profile tab
+  static const String _profileName = 'Chryst Andrei De Guzman';
+
   @override
   void dispose() {
     _pageController.dispose();
@@ -24,22 +28,35 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final bool isProfile = _selectedIndex == 2;
+
     return Scaffold(
       appBar: AppBar(
         shadowColor: fbTextColorWhite,
         elevation: 2,
-        title: CustomText(
-          text: 'PESBUK',
-          fontSize: ScreenUtil().setSp(25),
-          color: fbPrimary,
-          fontFamily: 'Klavika',
-          fontWeight: FontWeight(700),
-        ),
+        title: isProfile
+            ? CustomText(
+                text: _profileName,
+                fontSize: ScreenUtil().setSp(18),
+                color: fbPrimary,
+                fontWeight: FontWeight.bold,
+              )
+            : CustomText(
+                text: 'PESBUK',
+                fontSize: ScreenUtil().setSp(25),
+                color: fbPrimary,
+                fontFamily: 'Klavika',
+                fontWeight: FontWeight(700),
+              ),
       ),
 
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsfeedScreen(), NotificationScreen()],
+        children: const <Widget>[
+          NewsfeedScreen(),
+          NotificationScreen(),
+          ProfileScreen(),
+        ],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
@@ -57,6 +74,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: fbPrimary,
         currentIndex: _selectedIndex,
