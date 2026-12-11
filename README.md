@@ -11,3 +11,10 @@ i accomplished the 5 enchancement on this activity, also the first enhancement t
 # labact_#3A
 
 the challenges i experience on this activity how to show a profile screen logo and also attach something need on that screen, and now i know hoe it works.
+
+# labact_#4A
+
+Clickable PostCard tapping a post opens its detail screen.
+Notification image shows the user’s picture, or a person icon if there is none.
+Like button each tap on the detail screen adds 1 like.
+
