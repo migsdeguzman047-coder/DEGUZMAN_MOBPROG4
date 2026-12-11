@@ -1,4 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:deguzman/constants.dart';
+import 'package:deguzman/widgets/custom_text.dart';
+import 'package:deguzman/widgets/post_image.dart';
+import 'package:deguzman/screens/detail_screen.dart';
 
 class CustomInfo extends StatelessWidget {
   const CustomInfo({
@@ -6,77 +11,77 @@ class CustomInfo extends StatelessWidget {
     required this.name,
     required this.post,
     required this.description,
-    this.avatarImage = '',
+    this.avatarImage,
+    this.icon = const Icon(Icons.person),
+    this.date = '',
+    this.numOfLikes = 0,
+    this.atProfiles = false,
+    this.imageUrl = '',
   });
 
+  final String? avatarImage;
   final String name;
   final String post;
   final String description;
-  final String avatarImage;
 
-  Widget _avatar() {
-    const double size = 45;
-    final String path = avatarImage.trim();
-
-    Widget fallback() => Container(
-      width: size,
-      height: size,
-      color: Colors.grey[300],
-      child: Icon(Icons.person, color: Colors.grey[600]),
-    );
-
-    Widget image;
-    if (path.isEmpty) {
-      image = fallback();
-    } else if (path.startsWith('http')) {
-      image = Image.network(
-        path,
-        width: size,
-        height: size,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) => fallback(),
-      );
-    } else {
-      image = Image.asset(
-        path,
-        width: size,
-        height: size,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) => fallback(),
-      );
-    }
-    return ClipOval(child: image);
-  }
+  final Icon icon;
+  final String date;
+  final int numOfLikes;
+  final bool atProfiles;
+  final String imageUrl;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _avatar(),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
+    return Container(
+      padding: EdgeInsets.all(ScreenUtil().setSp(15)),
+      child: InkWell(
+        onTap: () {
+          (atProfiles)
+              ? debugPrint('Navigating to profile of $name')
+              : Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => DetailScreen(
+                      userName: name,
+                      postContent: post,
+                      date: date,
+                      numOfLikes: numOfLikes,
+                      imageUrl: imageUrl,
+                      profileImageUrl: avatarImage ?? '',
+                    ),
+                  ),
+                );
+        },
+        child: Row(
+          children: [
+            SmartAvatar(imagePath: avatarImage, radius: ScreenUtil().setSp(25)),
+            SizedBox(width: ScreenUtil().setSp(10)),
+            Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  name,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 14,
-                  ),
+                CustomText(
+                  text: name,
+                  fontSize: ScreenUtil().setSp(20),
+                  color: fbDarkPrimary,
+                  fontWeight: FontWeight.w800,
                 ),
-                Text(post, style: const TextStyle(fontSize: 13)),
-                Text(
-                  description,
-                  style: const TextStyle(fontSize: 12, color: Colors.grey),
+                CustomText(
+                  text: 'Posted: $post',
+                  fontSize: ScreenUtil().setSp(13),
+                  color: fbDarkPrimary,
+                ),
+                CustomText(
+                  text: description,
+                  fontSize: ScreenUtil().setSp(12),
+                  color: fbDarkPrimary,
+                  fontStyle: FontStyle.italic,
                 ),
               ],
             ),
-          ),
-        ],
+            const Spacer(),
+            const Icon(Icons.more_horiz),
+          ],
+        ),
       ),
     );
   }
